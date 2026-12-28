@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest'
 import {
   colorMap,
   findOverlappingEventsCount,
+  formattedDuration,
+  formatTime,
   paintedEventHeight,
 } from './calendarUtils'
 import type { CalendarEvent } from './types'
@@ -165,6 +167,22 @@ describe('findOverlappingEventsCount', () => {
         minuteHeight,
       ).map((event) => event.id),
     ).toEqual(['a', 'b'])
+  })
+})
+
+describe('time labels', () => {
+  it('leaves the seconds out in both formats', () => {
+    expect(formatTime('14:00:00', '24h')).toBe('14:00')
+    expect(formatTime('14:05', '24h')).toBe('14:05')
+    expect(formatTime('14:00:00', '12h')).toBe('2 pm')
+    expect(formatTime('14:05:00', '12h')).toBe('2:05 pm')
+  })
+
+  it('shows a range', () => {
+    expect(formattedDuration('14:00:00', '15:30:00', '24h')).toBe(
+      '14:00 – 15:30',
+    )
+    expect(formattedDuration('14:00:00', '15:30:00', '12h')).toBe('2 – 3:30 pm')
   })
 })
 

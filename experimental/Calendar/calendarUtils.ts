@@ -349,8 +349,8 @@ export function formattedDuration(
 }
 
 export function formatTime(time: string, format: CalendarTimeFormat): string {
+  const [hoursValue, minutes] = time.split(':')
   if (format === '12h') {
-    let [hoursValue, minutes] = time.split(':')
     let hours: number | string = parseInt(hoursValue)
     const ampm = hours >= 12 ? 'pm' : 'am'
     hours = hours % 12
@@ -360,9 +360,10 @@ export function formatTime(time: string, format: CalendarTimeFormat): string {
     if (minutes === '00') {
       return `${hours} ${ampm}`
     }
-    time = `${hours}:${minutes} ${ampm}`
+    return `${hours}:${minutes} ${ampm}`
   }
-  return time
+  // the calendar keeps its times with seconds, "14:00:00"
+  return `${hoursValue}:${minutes}`
 }
 
 /**
